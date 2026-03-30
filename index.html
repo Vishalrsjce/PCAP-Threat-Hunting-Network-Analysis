@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCAP Threat Hunting - Weakypedia</title>
+    <style>
+        /* General Layout */
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            display: flex;
+            background-color: #f6f6f6;
+            color: #202122;
+        }
+
+        /* Left Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            background-color: #f6f6f6;
+            padding: 20px;
+            border-right: 1px solid #a2a9b1;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            font-family: 'Linux Libertine', 'Georgia', serif;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .contents-header {
+            font-size: 13px;
+            font-weight: bold;
+            color: #54595d;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar ul li { margin-bottom: 8px; }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #0645ad;
+            font-size: 14px;
+        }
+
+        .sidebar ul li a:hover { text-decoration: underline; }
+
+        .nested { padding-left: 20px; margin-top: 5px; font-size: 13px; }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 290px;
+            background-color: #ffffff;
+            padding: 40px 60px;
+            max-width: 1000px;
+            min-height: 100vh;
+            border-left: 1px solid #a2a9b1;
+        }
+
+        .site-subtitle {
+            font-size: 13px;
+            color: #54595d;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Linux Libertine', 'Georgia', serif;
+            font-size: 32px;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #a2a9b1;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: 'Linux Libertine', 'Georgia', serif;
+            font-size: 24px;
+            font-weight: normal;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        h3 { font-family: sans-serif; font-size: 18px; margin-bottom: 5px; font-weight: bold; }
+
+        p { line-height: 1.6; font-size: 15px; text-align: justify; }
+
+        /* Infobox Styling */
+        .infobox {
+            float: right;
+            width: 320px;
+            border: 1px solid #a2a9b1;
+            background-color: #ffffff;
+            margin-left: 20px;
+            margin-bottom: 20px;
+            padding: 1px;
+        }
+
+        .infobox-header {
+            background-color: #cedff2;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .infobox-image-container {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .infobox-image-container img {
+            max-width: 120px;
+            height: auto;
+        }
+
+        .infobox-table {
+            width: 100%;
+            font-size: 12px;
+            border-collapse: collapse;
+        }
+
+        .infobox-table td {
+            padding: 8px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .label { font-weight: bold; width: 45%; }
+
+        .external-link { color: #0645ad; text-decoration: none; }
+        .external-link:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">Weakypedia</div>
+        <div class="contents-header">Contents</div>
+        <ul>
+            <li><a href="#abstract">Abstract</a></li>
+            <li><a href="#analysis">1 Network Traffic Analysis</a>
+                <ul class="nested">
+                    <li><a href="#wireshark">1.1 Wireshark Environment</a></li>
+                </ul>
+            </li>
+            <li><a href="#hunting">2 Threat Hunting Methodology</a>
+                <ul class="nested">
+                    <li><a href="#filtering">2.1 Advanced Filtering</a></li>
+                    <li><a href="#ioc">2.2 Indicators of Compromise</a></li>
+                </ul>
+            </li>
+            <li><a href="#datasets">3 PCAP Datasets</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="site-subtitle">From Weakypedia, the free project encyclopedia</div>
+        <h1>PCAP Threat Hunting & Network Analysis</h1>
+        <hr>
+
+        <p>
+            <b>Network Threat Hunting</b> is a proactive security exercise that involves searching through network traffic for hidden indicators of compromise (IoC). By utilizing <b>Packet Capture (PCAP)</b> files and advanced analysis tools like <b>Wireshark</b>, security analysts can identify unauthorized data exfiltration, malware callbacks (C2), and lateral movement within an enterprise network.
+        </p>
+
+        <!-- Infobox -->
+        <aside class="infobox">
+            <div class="infobox-header">Wireshark Hunting Specs</div>
+            <div class="infobox-image-container">
+                <img src="org.wireshark.Wireshark.avif" alt="Wireshark Logo">
+                <p style="font-size: 11px; color: #555; margin-top: 5px;">Deep Packet Inspection Tool</p>
+            </div>
+            <table class="infobox-table">
+                <tr><td class="label">Primary Analyst</td><td>Vishal R</td></tr>
+                <tr><td class="label">File Format</td><td>.pcap / .pcapng</td></tr>
+                <tr><td class="label">OS Analysis</td><td>Windows/Linux/HTTP/SMB</td></tr>
+                <tr><td class="label">Analysis Goal</td><td>Intrusion Detection</td></tr>
+                <tr><td class="label">Key Filters</td><td>Display & Capture Filters</td></tr>
+            </table>
+        </aside>
+
+        <h2 id="abstract">Abstract</h2>
+        <p>
+            The project <b>"PCAP-Threat-Hunting"</b> focuses on the identification of malicious patterns within raw network data. The work includes analyzing real-world and simulated traffic captures to detect anomalies such as brute-force attacks, DNS tunneling, and beaconing activity.
+        </p>
+
+        <h2 id="analysis">1. Network Traffic Analysis</h2>
+        
+        <h3 id="wireshark">1.1 Wireshark Environment</h3>
+        <p>
+            Wireshark is the industry-standard tool for protocol analysis. This project leverages its powerful dissection engine to peer into layers 2 through 7 of the OSI model, allowing for the reconstruction of full sessions (TCP Streams) and the extraction of transferred files.
+            <br>
+            <a href="https://github.com/Vishalrsjce/PCAP-Threat-Hunting-" class="external-link">[Source: Analysis Methodology]</a>
+        </p>
+
+        <h2 id="hunting">2. Threat Hunting Methodology</h2>
+        <p>
+            Successful hunting requires a combination of behavioral analysis and signature-based detection.
+        </p>
+
+        <h3 id="filtering">2.1 Advanced Filtering</h3>
+        <p>
+            Efficiency is achieved by isolating specific protocols or IP addresses. Common filters used in these labs include:
+        </p>
+        <ul style="font-family: monospace; font-size: 13px;">
+            <li>http.request.method == "POST" (Checking for data uploads)</li>
+            <li>dns.flags.response == 0 (Analyzing DNS queries)</li>
+            <li>tcp.flags.syn == 1 && tcp.flags.ack == 0 (Identifying Port Scanning)</li>
+        </ul>
+
+        <h3 id="ioc">2.2 Indicators of Compromise (IoC)</h3>
+        <p>
+            Hunting results focus on identifying specific artifacts, such as suspicious User-Agent strings, unauthorized port usage (e.g., shell access over port 4444), or heavy traffic flow to non-standard geographical regions.
+        </p>
+
+        <h2 id="datasets">3. PCAP Datasets</h2>
+        <p>
+            The core of the research is supported by a dedicated repository of capture files. These include captures of various malware families, exploitation attempts, and normal baseline traffic for comparison.
+            <br>
+            <a href="https://github.com/Vishalrsjce/PCAP-Threat-Hunting-PCAP-FILES-" class="external-link">[Link: Download PCAP Datasets]</a>
+        </p>
+
+        <!-- Final Output Image -->
+        <div style="text-align: center; margin-top: 40px; border: 1px solid #ccc; padding: 15px; background: #fdfdfd;">
+            <img src="Wireshark_Analysis_Output.png" style="width: 100%; max-width: 750px;" alt="Wireshark Traffic Analysis">
+            <p style="font-style: italic; font-size: 13px; color: #54595d; margin-top: 10px;">Fig 5.1: Wireshark packet dissection showing the identification of a suspicious HTTP POST request during a hunting session.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
